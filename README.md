@@ -2,6 +2,8 @@
 
 拍照录入错题，AI 分析错因，艾宾浩斯复习提醒，让每一道错题都变成进步的阶梯。
 
+[![Download](https://img.shields.io/badge/下载-APK-blue?style=for-the-badge&logo=android)](https://github.com/bvbblegum/MisNote/releases/download/v1.0.0/app-release.apk)
+
 ## 功能
 
 - **拍照录入**：拍摄题目照片，自动用本地 ML Kit 识别中文文字
