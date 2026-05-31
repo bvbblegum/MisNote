@@ -1,56 +1,69 @@
-# Welcome to your Expo app 👋
+# MisNote — 错题收集与管理 App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+拍照录入错题，AI 分析错因，艾宾浩斯复习提醒，让每一道错题都变成进步的阶梯。
 
-## Get started
+## 功能
 
-1. Install dependencies
+- **拍照录入**：拍摄题目照片，自动用本地 ML Kit 识别中文文字
+- **AI 错题分析**：接入 DeepSeek / Claude / OpenAI，生成解题思路、错因分析和知识点梳理
+- **数学公式渲染**：KaTeX 引擎正确显示 LaTeX 数学公式
+- **艾宾浩斯复习**：根据遗忘曲线自动计算复习日期，打卡跟踪
+- **四科分类**：英语、数学、政治、专业课，按科目分组管理
+- **图片存储**：题目和解法分开拍照，支持全屏查看
+- **编辑与追问**：可修改错题信息，可向 AI 继续追问
+- **统计概览**：各科分布、复习进度、待复习数量一目了然
 
-   ```bash
-   npm install
-   ```
+## 技术栈
 
-2. Start the app
+| 层 | 技术 |
+|---|------|
+| 框架 | Expo SDK 56 + Expo Router |
+| UI | React Native 0.79 + TypeScript |
+| 数据库 | expo-sqlite（本地离线） |
+| 状态 | React hooks + Context |
+| AI 分析 | DeepSeek / Claude / OpenAI API |
+| 公式渲染 | KaTeX + react-native-webview |
+| OCR | Google ML Kit（本地离线，中文识别） |
+| 打包 | Android APK (arm64-v8a) |
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 快速开始
 
 ```bash
-npm run reset-project
+# 安装依赖
+npm install
+
+# 启动开发服务器
+npx expo start
+
+# 构建 Android APK
+cd android
+./gradlew assembleRelease
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+APK 输出路径：`android/app/build/outputs/apk/release/app-release.apk`
 
-### Other setup steps
+## 项目结构
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+src/
+├── app/                # 页面（Expo Router 文件路由）
+│   ├── (tabs)/         # 底部 Tab 页（首页、录入、统计）
+│   ├── problem/        # 错题详情页
+│   └── settings.tsx    # AI 设置
+├── components/         # 可复用 UI 组件
+├── services/           # 业务逻辑（AI、OCR、问题管理）
+├── database/           # SQLite 数据访问层
+├── hooks/              # 自定义 Hooks
+└── constants/          # 主题常量
+```
 
-## Learn more
+## 环境要求
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js 18+
+- Java JDK 17（构建 Android）
+- Android SDK Platform 36
+- Android Studio（模拟器 + SDK 管理）
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 许可证
 
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+MIT
